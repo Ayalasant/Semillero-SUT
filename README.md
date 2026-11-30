@@ -73,36 +73,38 @@ Todas las capas de resultados están en **EPSG:9377** (MAGNA-SIRGAS Origen Nacio
 
 ## ⚙️ Requisitos e instalación
 
-El proyecto usa Python a través de un entorno de **conda**:
+El proyecto usa Python a través de un entorno de **conda** llamado `ox`. Los comandos se ejecutan en el **Anaconda Prompt**.
+
+**1. Clonar el repositorio** (una sola vez):
+
+```bash
+git clone https://github.com/Ayalasant/Semillero-SUT.git
+cd Semillero-SUT
+```
+
+**2. Crear el entorno** (una sola vez), con las librerías de `environment.yml`:
 
 ```bash
 conda env create -f environment.yml
-conda activate ox
 ```
 
-O, si ya tienes el entorno `ox`:
+Si ya tienes el entorno `ox` creado, no hace falta crearlo de nuevo. Para actualizarlo con lo que pida `environment.yml`:
 
 ```bash
-conda create --strict-channel-priority -c conda-forge -n ox osmnx jupyterlab
+conda env update -f environment.yml
 ```
 
 Librerías principales: [`osmnx`](https://osmnx.readthedocs.io/) 2.1, [`networkx`](https://networkx.org/), [`geopandas`](https://geopandas.org/), `matplotlib` y `jupyterlab`.
 
 ## 🚀 Uso
 
+Cada vez que vayas a trabajar, desde la carpeta del repositorio:
+
 ```bash
-git clone https://github.com/Ayalasant/Semillero-SUT.git
 cd Semillero-SUT
 conda activate ox
 jupyter lab
 ```
-
-Abre `Notebooks/Proceso_y_uso_de_OSMNX.ipynb` y ejecuta todas las celdas. Hay dos opciones al inicio:
-
-- `EJECUTAR_EJEMPLOS = False`: los ejemplos de descarga de todo Medellín/AMVA (lentos) muestran la figura guardada en lugar de descargar.
-- `DESCARGAR = False`: usa la red AMVA guardada en `GPKG/Descargas/`, así todo el equipo trabaja con la misma versión de la red. Con `True` se descarga de nuevo desde OpenStreetMap; en ese caso los ids pueden cambiar y conviene revisar el CSV de exclusiones.
-
-Para cambiar qué ejes se retiran de la red, edita `GPKG/Aurora/Entradas/Exclusiones_manuales_Aurora.csv` (columnas `u`, `v`, `key` de OSM). Para cambiar las categorías de los POIs, edita el diccionario `categorias` de la sección 4.1 del notebook.
 
 ## 🗺️ Zona de estudio
 
