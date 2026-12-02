@@ -200,3 +200,21 @@ __pycache__/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# R / RStudio
+.Rhistory
+.Rproj.user/
+
+# DEM completo de ANADEM (~230 MB, más de lo que GitHub acepta).
+# En el repositorio va solo el recorte GPKG/Aurora/Entradas/DEM_ANADEM_Aurora.tif
+output_be.tif
+rasters_ANADEM*
+GPKG/Descargas/*.tif
+
+# Encuestas: las respuestas son de personas reales y NO se suben (repositorio público)
+Analisis_de_encuestas/Datos/*
+!Analisis_de_encuestas/Datos/README.md
+*.xlsx
+
+# Paquetes de Git para transferir commits
+*.bundle

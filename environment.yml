@@ -3,8 +3,16 @@ channels:
   - conda-forge
 dependencies:
   - python>=3.11
+  # Red peatonal
   - osmnx=2.1
   - geopandas
   - networkx
+  # Pendientes y Tobler
+  - rasterio
+  - scipy
+  # Encuestas
+  - openpyxl
+  # Comunes
+  - pandas
   - matplotlib
   - jupyterlab
