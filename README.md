@@ -12,7 +12,7 @@ Este repositorio reúne el trabajo computacional del análisis de **caminabilida
 
 | Enfoque | Pregunta | Carpeta | Estado |
 |---|---|---|---|
-| 🗺️ **Red peatonal** | ¿Cómo es la red por la que se camina: su forma, sus pendientes y cuánto se tarda en recorrerla? | [`Red_peatonal/`](Red_peatonal/) | ✅ Red limpia con POIs · ✅ Pendientes y tiempos con Tobler |
+| 🗺️ **Red peatonal** | ¿Cómo es la red por la que se camina: su forma, sus pendientes y cuánto se tarda en recorrerla? | [`Notebooks/`](Notebooks/) | ✅ Red limpia con POIs · ✅ Pendientes y tiempos con Tobler |
 | 🗣️ **Encuestas** | ¿Quiénes caminan el barrio, por qué y cómo viven la experiencia? | [`Analisis_de_encuestas/`](Analisis_de_encuestas/) | ✅ Perfil de encuestados (48 encuestas) · 🚧 Análisis por grupos |
 
 Los dos enfoques se encuentran en una pregunta central del semillero: **¿coincide lo que miden los modelos de la red con lo que vive la gente al caminar?** Por ejemplo, la pendiente calculada sobre la red frente a cómo califican los encuestados la exigencia de las pendientes (A3) y su importancia (I2).
@@ -21,7 +21,9 @@ Los dos enfoques se encuentran en una pregunta central del semillero: **¿coinci
 
 ## 🗺️ Enfoque 1 · Red peatonal
 
-### 1.1 Construcción de la red · [`01_Proceso_y_uso_de_OSMNX.ipynb`](Red_peatonal/01_Proceso_y_uso_de_OSMNX.ipynb)
+Todo el enfoque está en un solo notebook, [`Notebooks/Proceso_y_uso_de_OSMNX.ipynb`](Notebooks/Proceso_y_uso_de_OSMNX.ipynb), que va de la descarga de la red hasta los tiempos de caminata con pendiente.
+
+### 1.1 Construcción de la red (secciones 1 a 6)
 
 Parte de la red peatonal de OpenStreetMap y termina con un grafo limpio, con los **puntos de interés integrados como nodos**.
 
@@ -39,7 +41,7 @@ Parte de la red peatonal de OpenStreetMap y termina con un grafo limpio, con los
 
 ![Puntos de interés integrados a la red](Images/Aurora_pois_integrados.png)
 
-### 1.2 Pendientes y tiempos de caminata con Tobler · [`02_Pendientes_y_Tobler.ipynb`](Red_peatonal/02_Pendientes_y_Tobler.ipynb)
+### 1.2 Pendientes y tiempos de caminata con Tobler (sección 7)
 
 Agrega a la red la **elevación** (modelo de terreno ANADEM, 30 m), la **pendiente** de cada tramo y el **tiempo de caminata** con la función de Tobler, que es distinto subiendo y bajando:
 
@@ -62,7 +64,7 @@ $$v = 6 \, e^{-3.5 \, |S + 0.05|} \ \text{km/h}, \qquad S = \frac{dh}{dx}$$
 
 ![Tiempo a pie hasta el Metrocable](Images/Aurora_tiempos_metrocable.png)
 
-> Con celdas de 30 m, el DEM suaviza escaleras y tramos cortos muy empinados: las pendientes son un mínimo. Las limitaciones están en la sección 7 del notebook.
+> Con celdas de 30 m, el DEM suaviza escaleras y tramos cortos muy empinados: las pendientes son un mínimo. Las limitaciones están en la sección 7.6 del notebook.
 
 ### Salidas de la red (`GPKG/Aurora/Resultados/`)
 
@@ -109,9 +111,8 @@ Las preguntas de análisis, sección por sección, están en la [guía de análi
 
 ```
 Semillero-SUT/
-├── Red_peatonal/                              # 🗺️ Enfoque 1
-│   ├── 01_Proceso_y_uso_de_OSMNX.ipynb        #   construcción de la red e integración de POIs
-│   └── 02_Pendientes_y_Tobler.ipynb           #   elevación, pendientes y tiempos con Tobler
+├── Notebooks/                                 # 🗺️ Enfoque 1
+│   └── Proceso_y_uso_de_OSMNX.ipynb           #   red, POIs, pendientes y tiempos con Tobler
 ├── Analisis_de_encuestas/                     # 🗣️ Enfoque 2
 │   ├── Perfil_encuestados_La_Aurora.ipynb     #   carga, verificación, limpieza y perfil
 │   ├── Guia_de_analisis.md / .docx            #   preguntas para el análisis
@@ -133,7 +134,7 @@ Semillero-SUT/
 │       │   ├── Construcciones_Aurora.gpkg            (catastro, EPSG:9377)
 │       │   ├── Exclusiones_manuales_Aurora.csv       (ejes retirados por el equipo)
 │       │   └── DEM_ANADEM_Aurora.tif                 (recorte del DEM, 30 m, EPSG:4674)
-│       └── Resultados/                        # Salidas de los notebooks de la red
+│       └── Resultados/                        # Salidas del notebook de la red
 ├── Images/                                    # Figuras de los notebooks y del README
 ├── environment.yml
 ├── .gitignore
@@ -178,10 +179,10 @@ conda activate ox
 jupyter lab
 ```
 
-- **Red peatonal:** ejecuta `Red_peatonal/01_…` y después `Red_peatonal/02_…` (el segundo usa las redes que exporta el primero). Las opciones al inicio de cada notebook (`DESCARGAR`, `EJECUTAR_EJEMPLOS`, `RECORTAR_DEM`) están en `False` para trabajar con los datos ya guardados en el repositorio.
+- **Red peatonal:** ejecuta `Notebooks/Proceso_y_uso_de_OSMNX.ipynb` completo. Sus opciones (`EJECUTAR_EJEMPLOS`, `DESCARGAR`, `RECORTAR_DEM`) están en `False` para trabajar con los datos ya guardados en el repositorio.
 - **Encuestas:** guarda primero el Excel en `Analisis_de_encuestas/Datos/` y ejecuta `Perfil_encuestados_La_Aurora.ipynb`. Antes de hacer commit, borra las salidas (*Edit → Clear Outputs of All Cells*).
 
-Para cambiar qué ejes se retiran de la red, edita `GPKG/Aurora/Entradas/Exclusiones_manuales_Aurora.csv` (columnas `u`, `v`, `key` de OSM) y vuelve a ejecutar los dos notebooks de la red.
+Para cambiar qué ejes se retiran de la red, edita `GPKG/Aurora/Entradas/Exclusiones_manuales_Aurora.csv` (columnas `u`, `v`, `key` de OSM) y vuelve a ejecutar el notebook de la red.
 
 ---
 

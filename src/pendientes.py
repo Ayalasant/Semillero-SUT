@@ -13,7 +13,7 @@ Pendientes de la red peatonal y tiempos de caminata con la función de Tobler.
 
 Convenciones:
     * El grafo es el MultiDiGraph PROYECTADO (EPSG:9377) que produce
-      Red_peatonal/01_Proceso_y_uso_de_OSMNX.ipynb (`Red_Aurora.graphml` o `Red_Aurora_POIs.graphml`).
+      Notebooks/Proceso_y_uso_de_OSMNX.ipynb (G_red y G_poi, o los .graphml que exporta).
     * Cada arista va de `u` a `v` y su geometría empieza en `u`. Por eso la
       pendiente tiene signo: positiva = subiendo en el sentido u -> v. La arista
       del sentido contrario (v -> u) tiene la misma pendiente con el signo opuesto,
