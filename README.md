@@ -12,7 +12,7 @@ Este repositorio reúne el trabajo computacional del análisis de **caminabilida
 
 | Enfoque | Pregunta | Carpeta | Estado |
 |---|---|---|---|
-| 🗺️ **Red peatonal** | ¿Cómo es la red por la que se camina: su forma, sus pendientes y cuánto se tarda en recorrerla? | [`Notebooks/`](Notebooks/) | ✅ Red limpia con POIs · ✅ Pendientes y tiempos con Tobler |
+| 🗺️ **Red peatonal** | ¿Cómo es la red por la que se camina: su forma, sus pendientes y cuánto se tarda en recorrerla? | [`Red_peatonal/`](Red_peatonal/) | ✅ Red limpia con POIs · ✅ Pendientes y tiempos con Tobler |
 | 🗣️ **Encuestas** | ¿Quiénes caminan el barrio, por qué y cómo viven la experiencia? | [`Analisis_de_encuestas/`](Analisis_de_encuestas/) | ✅ Perfil de encuestados (48 encuestas) · 🚧 Análisis por grupos |
 
 Los dos enfoques se encuentran en una pregunta central del semillero: **¿coincide lo que miden los modelos de la red con lo que vive la gente al caminar?** Por ejemplo, la pendiente calculada sobre la red frente a cómo califican los encuestados la exigencia de las pendientes (A3) y su importancia (I2).
@@ -21,7 +21,7 @@ Los dos enfoques se encuentran en una pregunta central del semillero: **¿coinci
 
 ## 🗺️ Enfoque 1 · Red peatonal
 
-Todo el enfoque está en un solo notebook, [`Notebooks/Proceso_y_uso_de_OSMNX.ipynb`](Notebooks/Proceso_y_uso_de_OSMNX.ipynb), que va de la descarga de la red hasta los tiempos de caminata con pendiente.
+Todo el enfoque está en un solo notebook, [`Red_peatonal/Proceso_y_uso_de_OSMNX.ipynb`](Red_peatonal/Proceso_y_uso_de_OSMNX.ipynb), que va de la descarga de la red hasta los tiempos de caminata con pendiente.
 
 ### 1.1 Construcción de la red (secciones 1 a 6)
 
@@ -111,7 +111,7 @@ Las preguntas de análisis, sección por sección, están en la [guía de análi
 
 ```
 Semillero-SUT/
-├── Notebooks/                                 # 🗺️ Enfoque 1
+├── Red_peatonal/                              # 🗺️ Enfoque 1
 │   └── Proceso_y_uso_de_OSMNX.ipynb           #   red, POIs, pendientes y tiempos con Tobler
 ├── Analisis_de_encuestas/                     # 🗣️ Enfoque 2
 │   ├── Perfil_encuestados_La_Aurora.ipynb     #   carga, verificación, limpieza y perfil
@@ -179,7 +179,7 @@ conda activate ox
 jupyter lab
 ```
 
-- **Red peatonal:** ejecuta `Notebooks/Proceso_y_uso_de_OSMNX.ipynb` completo. Sus opciones (`EJECUTAR_EJEMPLOS`, `DESCARGAR`, `RECORTAR_DEM`) están en `False` para trabajar con los datos ya guardados en el repositorio.
+- **Red peatonal:** ejecuta `Red_peatonal/Proceso_y_uso_de_OSMNX.ipynb` completo. Sus opciones (`EJECUTAR_EJEMPLOS`, `DESCARGAR`, `RECORTAR_DEM`) están en `False` para trabajar con los datos ya guardados en el repositorio.
 - **Encuestas:** guarda primero el Excel en `Analisis_de_encuestas/Datos/` y ejecuta `Perfil_encuestados_La_Aurora.ipynb`. Antes de hacer commit, borra las salidas (*Edit → Clear Outputs of All Cells*).
 
 Para cambiar qué ejes se retiran de la red, edita `GPKG/Aurora/Entradas/Exclusiones_manuales_Aurora.csv` (columnas `u`, `v`, `key` de OSM) y vuelve a ejecutar el notebook de la red.
